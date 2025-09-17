@@ -1,0 +1,22 @@
+{
+  "name": "video-playback-client",
+  "version": "1.0.0",
+  "description": "Headless video playback client for testbed",
+  "main": "client.js",
+  "scripts": {
+    "start": "node client.js",
+    "test": "jest",
+    "test:watch": "jest --watch"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "@jest/globals": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

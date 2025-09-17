@@ -1,0 +1,29 @@
+{
+  "name": "video-playback-testbed-tests",
+  "version": "1.0.0",
+  "description": "Test suite for video playback testbed",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --detectOpenHandles --forceExit",
+    "test:watch": "jest --watch --detectOpenHandles",
+    "test:unit": "jest --testPathPattern=unit --detectOpenHandles",
+    "test:integration": "jest --testPathPattern=integration --detectOpenHandles",
+    "test:security": "jest --testPathPattern=security --detectOpenHandles"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "dockerode": "^4.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "@jest/globals": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testTimeout": 60000,
+    "setupFilesAfterEnv": ["<rootDir>/jest.setup.js"]
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

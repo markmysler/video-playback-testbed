@@ -1,0 +1,16 @@
+services:
+  mock-server:
+    image: mock-video-server
+    ports:
+      - "8080:8080"
+    networks:
+      - testbed
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:8080/health', res => process.exit(res.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  testbed:
+    driver: bridge

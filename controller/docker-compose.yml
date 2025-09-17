@@ -1,0 +1,485 @@
+version: '3.8'
+services:
+  client-1:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-2:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-3:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-4:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-5:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-6:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-7:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-8:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-9:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-10:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-11:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-12:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-13:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-14:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-15:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-16:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-17:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-18:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-19:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  client-20:
+    build: ../client
+    environment:
+      TARGET_URL: https://www.youtube.com/shorts/HnfIauO0jPU
+      REFRESH_DELAY_MS: '60000'
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: '0.5'
+    restart: unless-stopped
+    networks:
+      - testbed
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - '--quiet'
+        - '--tries=1'
+        - '--spider'
+        - http://localhost:3000/health
+      interval: 30s
+      timeout: 10s
+      retries: 3
+networks:
+  testbed:
+    driver: bridge

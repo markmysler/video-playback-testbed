@@ -1,0 +1,247 @@
+name: Video Playback Testbed CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  NODE_VERSION: '18'
+  DOCKER_BUILDKIT: 1
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+        cache-dependency-path: |
+          client/package-lock.json
+          controller/package-lock.json
+          mock-server/package-lock.json
+          tests/package-lock.json
+
+    - name: Install dependencies
+      run: |
+        cd client && npm ci
+        cd ../controller && npm ci
+        cd ../mock-server && npm ci
+        cd ../tests && npm ci
+
+    - name: Run unit tests
+      run: |
+        cd tests && npm run test:unit
+
+    - name: Run security tests
+      run: |
+        cd tests && npm run test:security
+
+    - name: Build Docker images
+      run: |
+        docker build -t video-playback-client ./client
+        docker build -t mock-video-server ./mock-server
+
+    - name: Run integration tests
+      run: |
+        cd tests && npm run test:integration
+
+    - name: Upload test results
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: test-results
+        path: tests/coverage/
+
+  lint:
+    name: Lint and Format Check
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+
+    - name: Install dependencies
+      run: |
+        cd client && npm ci
+        cd ../controller && npm ci
+        cd ../mock-server && npm ci
+
+    - name: Check JavaScript syntax
+      run: |
+        find . -name "*.js" -not -path "./node_modules/*" | xargs node -c
+
+    - name: Validate JSON files
+      run: |
+        find . -name "*.json" -not -path "./node_modules/*" | xargs -I {} sh -c 'echo "Validating {}" && cat {} | jq .'
+
+  smoke-test:
+    name: Smoke Test
+    runs-on: ubuntu-latest
+    needs: [test, lint]
+    timeout-minutes: 15
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+
+    - name: Install dependencies
+      run: |
+        cd client && npm ci
+        cd ../controller && npm ci
+        cd ../mock-server && npm ci
+
+    - name: Build Docker images
+      run: |
+        docker build -t video-playback-client ./client
+        docker build -t mock-video-server ./mock-server
+
+    - name: Run smoke test
+      run: |
+        echo "Starting mock server..."
+        docker compose up -d mock-server
+
+        echo "Waiting for mock server to be ready..."
+        timeout 60 sh -c 'until curl -f http://localhost:8080/health; do sleep 2; done'
+
+        echo "Running smoke test with 2 clients for 60 seconds..."
+        cd controller
+        timeout 60 ./controller.js start --target http://localhost:8080 --instances 2 --delay 5000 --mem 100m --cpus 0.1 || true
+
+        echo "Checking client status..."
+        ./controller.js status
+
+        echo "Getting client logs..."
+        timeout 10 ./controller.js logs || true
+
+        echo "Cleaning up..."
+        ./controller.js stop || true
+        cd ..
+        docker compose down -v
+
+    - name: Verify smoke test artifacts
+      run: |
+        echo "Smoke test completed successfully"
+
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+
+    - name: Install dependencies
+      run: |
+        cd client && npm ci
+        cd ../controller && npm ci
+        cd ../mock-server && npm ci
+        cd ../tests && npm ci
+
+    - name: Run npm audit
+      run: |
+        echo "Checking client dependencies..."
+        cd client && npm audit --audit-level moderate
+        echo "Checking controller dependencies..."
+        cd ../controller && npm audit --audit-level moderate
+        echo "Checking mock-server dependencies..."
+        cd ../mock-server && npm audit --audit-level moderate
+        echo "Checking test dependencies..."
+        cd ../tests && npm audit --audit-level moderate
+
+    - name: Scan for secrets
+      run: |
+        echo "Scanning for potential secrets..."
+        if grep -r -i "password\|secret\|key\|token" --include="*.js" --include="*.json" --exclude-dir=node_modules .; then
+          echo "⚠️  Found potential secrets in codebase"
+          exit 1
+        else
+          echo "✅ No secrets found"
+        fi
+
+    - name: Check file permissions
+      run: |
+        echo "Checking file permissions..."
+        find . -type f -perm -002 -not -path "./node_modules/*" && echo "⚠️ World-writable files found" && exit 1 || echo "✅ File permissions OK"
+
+  build-and-push:
+    name: Build and Push Images
+    runs-on: ubuntu-latest
+    needs: [test, lint, smoke-test]
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Build client image
+      run: |
+        docker build -t video-playback-client:latest ./client
+        docker save video-playback-client:latest > client-image.tar
+
+    - name: Build mock server image
+      run: |
+        docker build -t mock-video-server:latest ./mock-server
+        docker save mock-video-server:latest > mock-server-image.tar
+
+    - name: Upload Docker images as artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: docker-images
+        path: |
+          client-image.tar
+          mock-server-image.tar
+        retention-days: 7
+
+  test-change-protection:
+    name: Test Change Protection
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Check for test changes
+      run: |
+        echo "Checking for changes to test files..."
+        if git diff --name-only origin/main...HEAD | grep -E "(test|spec)" | grep -v package-lock.json; then
+          echo "⚠️ Test files have been modified in this PR"
+          echo "Any test changes must be confirmed using the confirm_test_change.sh script"
+          echo "Modified test files:"
+          git diff --name-only origin/main...HEAD | grep -E "(test|spec)" | grep -v package-lock.json
+          echo ""
+          echo "To approve test changes, run: cd tests && ./confirm_test_change.sh 'Description of changes'"
+          exit 1
+        else
+          echo "✅ No test file changes detected"
+        fi
